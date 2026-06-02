@@ -18,7 +18,8 @@ s.parentNode.insertBefore(t,s)}
 'https://connect.facebook.net/en_US/fbevents.js');
 
 fbq('init', '4451589375096975');
-fbq('track', 'PageView');
+ fbq('track', 'PageView');
+fbq('track', 'ViewContent');
 </script>
 
 <style>
@@ -231,11 +232,10 @@ Members
 <div>✅ Active Community</div>
 <div>✅ Fast Telegram Notifications</div>
 </div>
-
 <a
 class="cta"
-href="https://t.me/+JlBRxO0z3QM4NjNl" 
-onclick="trackJoin()"
+href="#"
+onclick="trackJoin();return false;"
 >
 🚀 JOIN TELEGRAM CHANNEL
 </a>
@@ -273,9 +273,13 @@ views.toLocaleString();
 
 // Track CTA click
 function trackJoin(){
-if(typeof fbq !== 'undefined'){
-fbq('track','Subscribe');
-}
+
+  fbq('track', 'Subscribe');
+
+  setTimeout(function(){
+    window.location.href="https://t.me/+JlBRxO0z3QM4NjNl";
+  },1000);
+
 }
 </script>
 
